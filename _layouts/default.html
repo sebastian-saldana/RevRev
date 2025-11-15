@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title }} · {{ site.title }}</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="glow-blob blob-a" aria-hidden="true"></div>
+  <div class="glow-blob blob-b" aria-hidden="true"></div>
+  <header class="header">{{ site.title }}</header>
+  <nav class="navbar" role="navigation" aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/comics">Webcomic</a>
+    <a href="/novels">Light Novels</a>
+    <a href="/art">Art</a>
+    <a href="/links">Links</a>
+    <a href="/about">About</a>
+    <button id="mode-toggle" class="btn" style="margin-left:12px;">Toggle ⛅</button>
+  </nav>
+  <main>
+    {{ content }}
+  </main>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

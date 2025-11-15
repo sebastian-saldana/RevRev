@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article>
+  <h1>{{ page.title }}</h1>
+  <div class="card comic-reader">
+    {% assign pages = page.content | split:'\n' %}
+    {% comment %} We expect images as Markdown images in the content; render them all with class comic-page {% endcomment %}
+    {% capture raw %}{{ content }}{% endcapture %}
+    {% assign imgs = raw | split:'\n' | where_exp: 'line', 'line contains "![]("' %}
+    {% for img in imgs %}
+      {% assign start = img | split:'(' | last | split:')' | first %}
+      <img src="{{ start }}" class="comic-page" style="display:none;" alt="Comic page {{ forloop.index }}">
+    {% endfor %}
+    <div class="comic-nav">
+      <button id="comic-prev" class="btn">← Previous</button>
+      <div>Tip: use <span class="kbd">←</span> / <span class="kbd">→</span> or click the image</div>
+      <button id="comic-next" class="btn">Next →</button>
+    </div>
+  </div>
+</article>

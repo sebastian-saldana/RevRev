@@ -1,0 +1,11 @@
+baseurl: ""
+title: "My Creative World"
+description: "Art · Webcomic · Light Novels · Code · Myself"
+markdown: kramdown
+collections:
+  comics:
+    output: true
+    permalink: /comics/:path/
+  novels:
+    output: true
+    permalink: /novels/:path/
